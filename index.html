@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille Technologique — Extraction de tableaux PDF</title>
+  <link rel="stylesheet" href="style.css" />
+<base target="_blank">
+</head>
+<body>
+
+  <header>
+    <h1>Extraction de tableaux PDF</h1>
+    <p>tabula-py, Camelot, pdfplumber — trois approches pour lire les données structurées d'un PDF</p>
+  </header>
+
+  <main>
+    <!-- ======================== INTRO ======================== -->
+    <section id="definition">
+      <h2>Qu'est-ce que l'extraction de tableaux PDF ?</h2>
+      <p>Un PDF contient souvent des tableaux (factures, rapports, relevés) que l'on ne peut pas copier-coller facilement dans Excel. Trois bibliothèques Python se sont spécialisées dans cette tâche : <strong>tabula-py</strong>, <strong>Camelot</strong> et <strong>pdfplumber</strong>. Chacune repose sur une philosophie différente — vitesse, contrôle ou précision — et le choix dépend du type de document à traiter.</p>
+    </section>
+
+    <!-- ======================== TABULA-PY ======================== -->
+    <section id="tabula">
+      <h2>tabula-py</h2>
+      <p class="lead">L'approche rapide et directe, héritée de l'écosystème Tabula Java.</p>
+
+      <h3>Rôle et importance</h3>
+      <p>tabula-py est un <strong>wrapper Python</strong> autour de tabula-java, un moteur d'extraction écrit en Java. Son rôle est de transformer un PDF contenant des tableaux en DataFrames Pandas ou fichiers CSV en quelques lignes de code. Il est particulièrement apprécié pour sa simplicité d'utilisation et son intégration avec l'écosystème Tabula (interface graphique, ligne de commande).</p>
+
+      <h3>Utilité dans un projet</h3>
+      <p>tabula-py excelle dans les projets où les PDFs sont <strong>structurés, bien formatés et possèdent des bordures visibles</strong>. Il est idéal pour des extractions ponctuelles, des prototypes rapides ou des pipelines traitant des documents standardisés (factures d'un seul fournisseur, rapports ERP). Son API minimaliste permet d'obtenir un résultat fonctionnel sans configuration avancée.</p>
+
+      <h3>Avantages et limites</h3>
+      <div class="pros-cons">
+        <div class="pros">
+          <div class="pros-title">Avantages</div>
+          <ul>
+            <li>Syntaxe ultra-simple, résultat en 2-3 lignes</li>
+            <li>Rapide sur les PDFs bien structurés</li>
+            <li>Écosystème Tabula (GUI, CLI, templates)</li>
+            <li>Export direct CSV, JSON, DataFrame</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <div class="cons-title">Limites</div>
+          <ul>
+            <li>Nécessite un JRE (Java Runtime Environment)</li>
+            <li>Pas de contrôle fin sur la détection</li>
+            <li>Pas d'outils de debug visuel</li>
+            <li>Échec sur les tableaux sans bordures</li>
+            <li>Pas de support OCR (PDFs scannés)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Indispensable quand :</strong> vous avez des PDFs simples, bien structurés, et que vous cherchez un résultat rapide sans vous plonger dans la configuration.
+      </div>
+    </section>
+
+    <!-- ======================== CAMELOT ======================== -->
+    <section id="camelot">
+      <h2>Camelot</h2>
+      <p class="lead">La flexibilité à deux vitesses : détection par lignes ou par alignement de texte.</p>
+
+      <h3>Rôle et importance</h3>
+      <p>Camelot est une bibliothèque Python native dédiée à l'extraction de tableaux PDF. Elle propose deux modes de détection complémentaires : <strong>lattice</strong> (détection par lignes visibles) et <strong>stream</strong> (détection par alignement du texte). Cette dualité en fait un outil polyvalent capable de s'adapter à une grande variété de layouts documentaires.</p>
+
+      <h3>Utilité dans un projet</h3>
+      <p>Camelot brille dans les projets de <strong>traitement par lots</strong> impliquant des PDFs de formats variés. Son paramétrage riche permet d'affiner la détection table par table, et son interface web Excalibur facilite l'ajustement visuel. Il est particulièrement adapté aux rapports financiers, documents gouvernementaux et factures multi-formats.</p>
+
+      <h3>Avantages et limites</h3>
+      <div class="pros-cons">
+        <div class="pros">
+          <div class="pros-title">Avantages</div>
+          <ul>
+            <li>Deux modes (lattice / stream)</li>
+            <li>Contrôle granulaire des paramètres</li>
+            <li>Visual debugging via plots</li>
+            <li>Interface web Excalibur</li>
+            <li>Intégration pandas native</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <div class="cons-title">Limites</div>
+          <ul>
+            <li>Dépendance Ghostscript</li>
+            <li>Stream mode peu fiable sur layouts complexes</li>
+            <li>Pas d'OCR natif</li>
+            <li>Courbe d'apprentissage plus élevée</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Indispensable quand :</strong> vous traitez des volumes importants de PDFs hétérogènes et que vous avez besoin d'un outil scriptable avec un contrôle précis sur la détection.
+      </div>
+    </section>
+
+    <!-- ======================== PDFPLUMBER ======================== -->
+    <section id="pdfplumber">
+      <h2>pdfplumber</h2>
+      <p class="lead">La précision au pixel près, pour les documents les plus exigeants.</p>
+
+      <h3>Rôle et importance</h3>
+      <p>pdfplumber s'appuie sur <strong>pdfminer.six</strong> pour offrir un accès caractère par caractère au contenu d'un PDF. Chaque élément textuel est accompagné de ses coordonnées exactes, sa police et sa taille. Cette granularité permet de reconstruire des tableaux complexes avec une précision inégalée, même face à des layouts irréguliers ou des cellules fusionnées.</p>
+
+      <h3>Utilité dans un projet</h3>
+      <p>pdfplumber est l'outil de choix pour les projets où <strong>la fidélité d'extraction prime sur la vitesse</strong>. Factures complexes, rapports avec tableaux imbriqués, documents dont la structure varie d'une page à l'autre — pdfplumber offre les outils nécessaires pour un data mining précis. Son debug visuel permet de comprendre exactement ce que la bibliothèque voit et pourquoi.</p>
+
+      <h3>Avantages et limites</h3>
+      <div class="pros-cons">
+        <div class="pros">
+          <div class="pros-title">Avantages</div>
+          <ul>
+            <li>Contrôle pixel-level (position, police, taille)</li>
+            <li>Visual debugging avancé</li>
+            <li>Crop par bounding box</li>
+            <li>Pure Python (pas de JRE/Ghostscript)</li>
+            <li>Accès métadonnées caractère</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <div class="cons-title">Limites</div>
+          <ul>
+            <li>Plus lent (traitement caractère par caractère)</li>
+            <li>Nécessite un tuning par format</li>
+            <li>Pas d'écriture PDF</li>
+            <li>Pas d'OCR natif</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Indispensable quand :</strong> vos documents sont complexes, avec des layouts irréguliers, et que vous avez besoin d'une extraction parfaitement fidèle au document original.
+      </div>
+    </section>
+
+    <!-- ======================== COMPARAISON ======================== -->
+    <section id="comparaison">
+      <h2>Tableau comparatif</h2>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Critère</th>
+            <th>tabula-py</th>
+            <th>Camelot</th>
+            <th>pdfplumber</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Type</strong></td>
+            <td>Wrapper Java</td>
+            <td>Bibliothèque Python</td>
+            <td>Bibliothèque Python</td>
+          </tr>
+          <tr>
+            <td><strong>Dépendances système</strong></td>
+            <td>JRE requis</td>
+            <td>Ghostscript requis</td>
+            <td>Aucune (pure Python)</td>
+          </tr>
+          <tr>
+            <td><strong>Tableaux sans bordures</strong></td>
+            <td>Faible</td>
+            <td>Stream mode (moyen)</td>
+            <td>Tuning manuel requis</td>
+          </tr>
+          <tr>
+            <td><strong>Contrôle extraction</strong></td>
+            <td>Limité</td>
+            <td>Élevé</td>
+            <td>Très élevé (pixel-level)</td>
+          </tr>
+          <tr>
+            <td><strong>Debug visuel</strong></td>
+            <td>Non</td>
+            <td>Oui (plots)</td>
+            <td>Oui (rendu overlay)</td>
+          </tr>
+          <tr>
+            <td><strong>Performance</strong></td>
+            <td>Rapide (Java)</td>
+            <td>Moyenne</td>
+            <td>Lente (caractère-level)</td>
+          </tr>
+          <tr>
+            <td><strong>Courbe d'apprentissage</strong></td>
+            <td>Très facile</td>
+            <td>Moyenne</td>
+            <td>Élevée</td>
+          </tr>
+          <tr>
+            <td><strong>OCR / Scans</strong></td>
+            <td>Non</td>
+            <td>Non</td>
+            <td>Non</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>Meilleur pour</strong></td>
+            <td>Prototypage rapide</td>
+            <td>Batchs variés</td>
+            <td>Layouts complexes</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ======================== SIMILARITES ======================== -->
+    <section id="similarites">
+      <h2>Points communs</h2>
+      <p>Malgré leurs approches différentes, ces trois outils partagent plusieurs caractéristiques fondamentales :</p>
+      <ul>
+        <li><strong>Cible identique :</strong> tous trois extraient des tableaux depuis des <strong>PDFs natifs</strong> (texte digital), pas des scans.</li>
+        <li><strong>Sortie structurée :</strong> tous produisent des DataFrames Pandas, listes ou CSV exploitables.</li>
+        <li><strong>Open source :</strong> trois projets gratuits, avec communauté active.</li>
+        <li><strong>Limitation partagée :</strong> aucun ne gère nativement les PDFs scannés (OCR préalable nécessaire).</li>
+        <li><strong>Défi commun :</strong> tous peinent sur les tableaux sans bordures, cellules fusionnées et layouts irréguliers sans tuning.</li>
+      </ul>
+      <div class="info-box">
+        <strong>⚠️ Important :</strong> Pour les PDFs scannés ou image-based, il faut d'abord passer par un moteur OCR (comme Tesseract ou une API cloud) avant d'utiliser l'une de ces bibliothèques.
+      </div>
+    </section>
+
+    <!-- ======================== CONCLUSION ======================== -->
+    <section id="conclusion">
+      <h2>Comment choisir ?</h2>
+      <p>Le choix entre tabula-py, Camelot et pdfplumber ne relève pas d'une hiérarchie de qualité, mais d'un arbitrage entre <strong>vitesse, flexibilité et précision</strong> selon vos contraintes projet.</p>
+      <p><strong>tabula-py</strong> pour démarrer vite. <strong>Camelot</strong> pour scaler sur des formats variés. <strong>pdfplumber</strong> quand chaque pixel compte. Dans un pipeline de production mature, il n'est pas rare de les combiner — tabula-py pour les formats simples, pdfplumber pour les cas complexes — ou de migrer vers une solution managée quand la diversité des fournisseurs dépasse les capacités d'entretien d'une stack open-source.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
